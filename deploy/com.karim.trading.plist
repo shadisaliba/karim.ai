@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.karim.trading</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/al-rayyangate/Desktop/:karim:/venv/bin/python</string>
+        <string>/Users/al-rayyangate/Desktop/:karim:/main.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/al-rayyangate/Desktop/:karim:</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/Users/al-rayyangate/Desktop/:karim:/venv/bin:/usr/local/bin:/usr/bin:/bin</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/al-rayyangate/Desktop/:karim:/logs/stdout.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/al-rayyangate/Desktop/:karim:/logs/stderr.log</string>
+
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+</dict>
+</plist>

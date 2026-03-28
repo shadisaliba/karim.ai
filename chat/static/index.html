@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARIM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+    <!-- Top Bar -->
+    <header id="topbar">
+        <div class="topbar-left">
+            <div class="logo">
+                <span class="logo-k">K</span><span class="logo-text">ARIM</span>
+            </div>
+            <div class="separator"></div>
+            <span id="mode-badge" class="mode-badge">SIGNAL ONLY</span>
+        </div>
+        <div class="topbar-center">
+            <div class="stat-chip">
+                <span class="stat-label">BTC</span>
+                <span id="h-price" class="stat-value mono">--</span>
+            </div>
+            <div class="stat-chip">
+                <span class="stat-label">Session</span>
+                <span id="h-session" class="stat-value">--</span>
+            </div>
+            <div class="stat-chip">
+                <span class="stat-label">State</span>
+                <span id="h-state" class="stat-value">--</span>
+            </div>
+            <div class="stat-chip">
+                <span class="stat-label">P&L</span>
+                <span id="h-pnl" class="stat-value mono">--</span>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <div class="conn-indicator" id="conn-ws" title="WebSocket">
+                <span class="conn-dot"></span>
+                <span class="conn-label">WS</span>
+            </div>
+            <div class="conn-indicator" id="conn-exch" title="Exchange">
+                <span class="conn-dot"></span>
+                <span class="conn-label">EXCH</span>
+            </div>
+            <div class="conn-indicator" id="conn-feed" title="Data Feed">
+                <span class="conn-dot"></span>
+                <span class="conn-label">FEED</span>
+            </div>
+            <span id="clock" class="clock mono">--:--:--</span>
+            <button id="theme-toggle" onclick="toggleTheme()" title="Switch theme" style="
+                background:var(--surface-3); border:1px solid var(--border); color:var(--text-dim);
+                font-family:var(--sans); font-size:11px; font-weight:600; padding:5px 14px; border-radius:8px;
+                cursor:pointer; transition:all 0.2s;
+            ">Terminal</button>
+        </div>
+    </header>
+
+    <!-- Chart + Trade Panel Row -->
+    <section class="chart-row">
+        <div class="panel chart-panel">
+            <div class="panel-chrome">
+                <span class="panel-title">BTCUSDT</span>
+                <div class="tf-selector" id="tf-selector">
+                    <button class="tf-btn" data-tf="1m">1m</button>
+                    <button class="tf-btn active" data-tf="5m">5m</button>
+                    <button class="tf-btn" data-tf="15m">15m</button>
+                    <button class="tf-btn" data-tf="1H">1H</button>
+                    <button class="tf-btn" data-tf="4H">4H</button>
+                </div>
+                <div class="chart-toggles">
+                    <button class="overlay-toggle active" id="toggle-fvg" title="Show FVG zones">FVG</button>
+                    <button class="overlay-toggle active" id="toggle-levels" title="Show liquidity levels">LVL</button>
+                    <button class="overlay-toggle active" id="toggle-pos" title="Show position">POS</button>
+                    <button class="chart-expand-btn" id="chart-expand" onclick="document.querySelector('.chart-row').classList.toggle('expanded'); this.textContent = this.textContent === 'Expand' ? 'Shrink' : 'Expand'">Expand</button>
+                </div>
+            </div>
+            <div id="chart-container"></div>
+        </div>
+
+        <div class="panel trade-exec-panel">
+            <div class="panel-chrome">
+                <span class="panel-title">TRADE</span>
+                <span id="trade-mode-badge" class="mode-badge-sm">PAPER</span>
+            </div>
+            <div class="trade-form">
+                <div class="trade-buttons">
+                    <button class="trade-btn long-btn" id="btn-long">LONG</button>
+                    <button class="trade-btn short-btn" id="btn-short">SHORT</button>
+                </div>
+                <div class="trade-inputs">
+                    <div class="input-group">
+                        <label>Size (BTC)</label>
+                        <input type="number" id="trade-size" step="0.001" value="0.001" min="0.0001">
+                    </div>
+                    <div class="input-group">
+                        <label>Stop</label>
+                        <input type="number" id="trade-stop" step="1" placeholder="Stop price">
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group half">
+                            <label>TP1</label>
+                            <input type="number" id="trade-tp1" step="1" placeholder="Target 1">
+                        </div>
+                        <div class="input-group half">
+                            <label>TP2</label>
+                            <input type="number" id="trade-tp2" step="1" placeholder="Target 2">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Leverage</label>
+                        <input type="range" id="trade-leverage" min="1" max="10" value="5">
+                        <span id="lev-display" class="lev-display">5x</span>
+                    </div>
+                </div>
+                <div class="risk-preview" id="risk-preview">
+                    <span class="rp-label">Risk</span>
+                    <span id="rp-amount" class="rp-value">--</span>
+                </div>
+                <button class="close-btn" id="btn-close">CLOSE POSITION</button>
+                <div class="trade-disabled-msg hidden" id="trade-disabled-msg">
+                    Switch to paper mode to trade
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Grid -->
+    <main class="main-grid">
+        <!-- LEFT: Chat -->
+        <section class="panel chat-panel" id="chat-panel">
+            <div class="panel-chrome">
+                <span class="panel-title">TERMINAL</span>
+                <div class="panel-actions">
+                    <button class="panel-btn" onclick="clearChat()" title="Clear">CLR</button>
+                </div>
+            </div>
+            <div id="chat-messages" class="chat-scroll"></div>
+            <div class="quick-cmds">
+                <button class="qcmd" data-cmd="what's your read?">Market Read</button>
+                <button class="qcmd" data-cmd="/status">Status</button>
+                <button class="qcmd" data-cmd="show me the levels">Levels</button>
+                <button class="qcmd" data-cmd="any FVGs?">FVGs</button>
+                <button class="qcmd" data-cmd="how's my P&L?">P&L</button>
+                <button class="qcmd" data-cmd="/position">Position</button>
+                <button class="qcmd" data-cmd="/help">Help</button>
+            </div>
+            <div class="chat-input-area">
+                <span class="input-prompt">&gt;</span>
+                <input type="text" id="chat-input" placeholder="Ask me anything..." autocomplete="off" spellcheck="false">
+                <div id="autocomplete" class="autocomplete hidden"></div>
+            </div>
+        </section>
+
+        <!-- RIGHT: Dashboard + Panels -->
+        <section class="right-stack">
+            <div class="panel dashboard-panel">
+                <div class="panel-chrome">
+                    <span class="panel-title">DASHBOARD</span>
+                </div>
+                <div class="dash-grid">
+                    <div class="dash-card">
+                        <span class="dc-label">Market State</span>
+                        <span id="d-state" class="dc-value state-chip">--</span>
+                    </div>
+                    <div class="dash-card">
+                        <span class="dc-label">Position</span>
+                        <span id="d-position" class="dc-value">FLAT</span>
+                    </div>
+                    <div class="dash-card">
+                        <span class="dc-label">Daily P&L</span>
+                        <span id="d-pnl" class="dc-value mono">$0.00</span>
+                    </div>
+                    <div class="dash-card">
+                        <span class="dc-label">Win / Loss</span>
+                        <span id="d-trades" class="dc-value mono">0 / 0</span>
+                    </div>
+                    <div class="dash-card">
+                        <span class="dc-label">Consec. Losses</span>
+                        <span id="d-losses" class="dc-value mono">0</span>
+                    </div>
+                    <div class="dash-card">
+                        <span class="dc-label">Cooldown</span>
+                        <span id="d-cooldown" class="dc-value">inactive</span>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-row">
+                <div class="panel sub-panel" id="fvg-panel">
+                    <div class="panel-chrome">
+                        <span class="panel-title">FAIR VALUE GAPS</span>
+                        <span id="fvg-count" class="panel-count">0</span>
+                    </div>
+                    <div id="fvg-list" class="scroll-list">
+                        <div class="empty-state">Scanning for gaps...</div>
+                    </div>
+                </div>
+                <div class="panel sub-panel" id="levels-panel">
+                    <div class="panel-chrome">
+                        <span class="panel-title">LIQUIDITY LEVELS</span>
+                        <span id="levels-count" class="panel-count">0</span>
+                    </div>
+                    <div id="levels-list" class="scroll-list">
+                        <div class="empty-state">Building level map...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Trade Log -->
+    <section class="panel trade-log-panel" id="trade-log-panel">
+        <div class="panel-chrome" onclick="toggleTradeLog()">
+            <span class="panel-title">TRADE LOG</span>
+            <span id="trade-count" class="panel-count">0</span>
+            <span class="expand-arrow" id="tl-arrow">&#9650;</span>
+        </div>
+        <div id="trade-log-content" class="trade-log-scroll">
+            <div class="empty-state">No trades yet — watching for setups</div>
+        </div>
+    </section>
+
+    <!-- Status Line -->
+    <div class="status-line" id="status-line">Starting up...</div>
+
+    <div class="shortcut-hint" id="shortcut-hint">
+        <span>ESC</span> focus chat &middot;
+        <span>&#8593;&#8595;</span> history &middot;
+        <span>TAB</span> autocomplete
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

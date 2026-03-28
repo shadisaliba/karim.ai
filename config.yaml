@@ -1,0 +1,215 @@
+karim:
+  # ═══════════════════════════════════════════
+  # IDENTITY
+  # ═══════════════════════════════════════════
+  mode: "signal_only"              # signal_only | paper | live_small | live_full
+  instruments: ["BTCUSDT"]
+  allocated_capital: 1000          # USD — paper trading budget
+  live_small_max_size_usd: 10      # Max position notional in live_small mode
+
+  # ═══════════════════════════════════════════
+  # EXCHANGE
+  # ═══════════════════════════════════════════
+  primary_exchange: "bybit"
+  fallback_exchange: "binance"
+  leverage: 5
+  max_leverage: 10
+  paper_slippage_pct: 0.02         # Slippage for paper/backtest fills
+  stop_buffer_pct: 0.15            # Buffer added to displacement extreme for stop
+
+  # ═══════════════════════════════════════════
+  # SESSIONS
+  # ═══════════════════════════════════════════
+  asia_start_utc: "00:00"
+  asia_end_utc: "09:00"
+  london_start_utc: "08:00"
+  london_end_utc: "16:30"
+  us_start_utc: "13:30"
+  us_end_utc: "21:00"
+
+  # ═══════════════════════════════════════════
+  # CENTRAL BANK HALTS
+  # ═══════════════════════════════════════════
+  halt_before_event_minutes: 15
+  halt_after_event_minutes: 30
+
+  # ═══════════════════════════════════════════
+  # STRUCTURE (Module A)
+  # ═══════════════════════════════════════════
+  swing_pivot_length: 5
+  htf_bias_timeframes: ["4H", "1H"]
+  setup_timeframes: ["15m", "5m"]
+  entry_timeframes: ["5m", "1m"]
+  min_structure_break_pct: 0.1     # Minimum % move to confirm structure break
+  ema_periods: [21, 50, 200]
+
+  # ═══════════════════════════════════════════
+  # SWEEP (Module B)
+  # ═══════════════════════════════════════════
+  min_sweep_distance_pct: 0.1      # Min % price must exceed level by
+  sweep_reclaim_window_candles: 3  # Max candles to close back inside
+  equal_highs_tolerance_pct: 0.05  # Within this % = "equal"
+  level_types:
+    - swing_high
+    - swing_low
+    - session_high
+    - session_low
+    - equal_highs
+    - equal_lows
+    - prior_day_hl
+    - prior_week_hl
+
+  # ═══════════════════════════════════════════
+  # DISPLACEMENT (Module C)
+  # ═══════════════════════════════════════════
+  body_multiple: 1.8               # Candle body must be > this × avg body
+  atr_multiple: 1.5                # Net move must be > this × ATR
+  min_body_wick_ratio: 0.6         # Displacement candle body > 60% of range
+  max_overlap_score: 0.3           # Overlap must be below this
+  atr_period: 14                   # ATR calculation period
+  avg_body_period: 20              # Rolling average body size period
+  displacement_min_strength: 0.50  # Minimum strength score to qualify
+
+  # ═══════════════════════════════════════════
+  # RETRACE (Module D)
+  # ═══════════════════════════════════════════
+  retrace_zone_min_pct: 38.2
+  retrace_zone_max_pct: 61.8
+  retrace_disqualify_min_pct: 23.6   # Below this = too shallow, disqualified
+  retrace_disqualify_max_pct: 78.6   # Above this = too deep, disqualified
+  ema_interaction_periods: [21, 50]
+  ema_rejection_tolerance_pct: 0.2   # Within this % of EMA = "at EMA"
+  overlap_threshold: 0.5             # Retrace overlap must be above this
+  volume_contraction_threshold: 0.7  # Retrace vol / displacement vol must be below this
+  retrace_min_quality: 0.45          # Minimum quality score
+
+  # ═══════════════════════════════════════════
+  # FVG (Module E)
+  # ═══════════════════════════════════════════
+  fvg_min_size_atr_multiple: 0.3   # FVG must be at least this × ATR
+  fvg_max_age_candles: 100         # FVGs older than this are removed
+  fvg_premium_discount_filter: true # Only trade FVGs in correct zone
+  fvg_min_quality: 0.40            # Minimum FVG quality score
+  fvg_stack_overlap_pct: 50        # % overlap to consider FVGs "stacked"
+
+  # ═══════════════════════════════════════════
+  # COMBINED SETUP SCORING
+  # ═══════════════════════════════════════════
+  combined_score_min: 0.50
+  combined_weights:
+    displacement: 0.35
+    retrace: 0.40
+    fvg: 0.25
+
+  # ═══════════════════════════════════════════
+  # EXECUTION (Layer 3)
+  # ═══════════════════════════════════════════
+  entry_type: "market"             # market | limit
+  confirmation_timeframe: "5m"     # Wait for close on this TF
+  max_slippage_pct: 0.1            # Abort if price moved > this from trigger
+  extended_move_filter_atr: 2.0    # Abort if price extended > this × ATR
+  stop_placement: "exchange"       # ALWAYS "exchange" — never "local"
+
+  # ═══════════════════════════════════════════
+  # RISK (Layer 4)
+  # ═══════════════════════════════════════════
+  risk_per_trade_pct: 0.5          # % of capital risked per trade
+  max_daily_drawdown_pct: 1.5      # Stop trading after this % daily loss
+  max_consecutive_losses: 2        # Stop after N consecutive losses
+  cooldown_minutes: 30             # Cooldown period after max consecutive losses
+  max_open_btc_positions: 1
+  max_open_eth_positions: 1
+  max_stop_distance_pct: 2.0       # No trade if stop > this % from entry
+  max_spread_pct: 0.05             # No trade if spread > this %
+
+  # ═══════════════════════════════════════════
+  # TRADE MANAGEMENT
+  # ═══════════════════════════════════════════
+  tp1_target: "displacement_origin"  # Where TP1 is placed
+  tp2_target: "next_htf_liquidity"   # Where TP2 is placed
+  tp2_fallback_r: 2.0               # If no clear TP2: use this R multiple
+  partial_close_at_tp1_pct: 50       # Close this % at TP1
+  breakeven_offset_pct: 0.05         # Move stop to entry + this %
+  trailing_method: "structure"       # structure | atr | fixed
+  trailing_atr_multiplier: 0.5      # Min trail distance = this × ATR
+  trailing_atr_buffer: 0.2          # Buffer added to swing for trail stop
+  max_trade_duration_hours: 4        # Time stop: exit after this many hours
+  max_trade_duration_15m_hours: 12   # Time stop for 15m entry TF
+
+  # ═══════════════════════════════════════════
+  # DATA
+  # ═══════════════════════════════════════════
+  binance_ws_base: "wss://stream.binance.com:9443/ws/"
+  binance_rest_base: "https://api.binance.com"
+  binance_futures_rest: "https://fapi.binance.com"
+
+  websocket_staleness:
+    kline_1m: 90                   # seconds
+    kline_5m: 330                  # 5.5 minutes
+    ticker: 30
+    book_ticker: 30
+
+  rest_staleness:
+    htf_klines: 300                # 5 minutes
+
+  rest_poll_interval_seconds: 60
+  rest_timeout_seconds: 10
+  rest_max_retries: 3
+  rest_retry_delay_seconds: 2
+  rest_rate_limit_per_second: 10
+
+  candle_buffers:
+    "1m": 500
+    "5m": 300
+    "15m": 200
+    "1H": 168
+    "4H": 120
+
+  # ═══════════════════════════════════════════
+  # RECONCILIATION
+  # ═══════════════════════════════════════════
+  reconciliation_interval_seconds: 60
+
+  # ═══════════════════════════════════════════
+  # CHAT
+  # ═══════════════════════════════════════════
+  web_ui_port: 7777
+  web_ui_host: "0.0.0.0"
+  enable_cli_chat: true
+  dashboard_push_interval_seconds: 2
+
+  # ═══════════════════════════════════════════
+  # NOTIFICATIONS
+  # ═══════════════════════════════════════════
+  notifications:
+    telegram:
+      enabled: true
+      bot_token: "${TELEGRAM_BOT_TOKEN}"
+      chat_id: "${TELEGRAM_CHAT_ID}"
+      min_level: "INFO"
+    discord:
+      enabled: false
+      webhook_url: "${DISCORD_WEBHOOK_URL}"
+      min_level: "WARNING"
+    signal_mode_notify: true
+
+  # ═══════════════════════════════════════════
+  # KNOWLEDGE BASE
+  # ═══════════════════════════════════════════
+  knowledge_base_path: "database/karim.db"   # Same DB file
+
+  # ═══════════════════════════════════════════
+  # BACKTEST
+  # ═══════════════════════════════════════════
+  backtest_default_slippage_pct: 0.02
+  backtest_min_period_days: 180
+  backtest_data_cache_path: "database/karim.db"  # Historical data cached in same DB
+
+  # ═══════════════════════════════════════════
+  # LOGGING
+  # ═══════════════════════════════════════════
+  log_file: "logs/karim.log"
+  log_max_bytes: 10485760          # 10MB
+  log_backup_count: 5
+  log_level: "INFO"
+  log_format: "json"

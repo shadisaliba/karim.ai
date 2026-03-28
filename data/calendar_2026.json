@@ -1,0 +1,263 @@
+{
+  "last_updated": "2026-03-24",
+  "note": "Compiled from federalreserve.gov, ecb.europa.eu, pbc.gov.cn. PBOC MPC dates approximate.",
+  "event_count": 32,
+  "events": [
+    {
+      "institution": "FED",
+      "event_type": "monetary_policy",
+      "event_name": "FOMC Rate Decision",
+      "scheduled_time": "2026-01-28T19:00:00Z",
+      "duration_minutes": 90,
+      "notes": "2-day meeting Jan 27-28. Decision 2pm ET."
+    },
+    {
+      "institution": "FED",
+      "event_type": "monetary_policy",
+      "event_name": "FOMC Rate Decision + SEP",
+      "scheduled_time": "2026-03-18T18:00:00Z",
+      "duration_minutes": 90,
+      "notes": "2-day meeting Mar 17-18. Includes SEP + dot plot."
+    },
+    {
+      "institution": "FED",
+      "event_type": "monetary_policy",
+      "event_name": "FOMC Rate Decision",
+      "scheduled_time": "2026-04-29T18:00:00Z",
+      "duration_minutes": 90,
+      "notes": "2-day meeting Apr 28-29."
+    },
+    {
+      "institution": "FED",
+      "event_type": "monetary_policy",
+      "event_name": "FOMC Rate Decision + SEP",
+      "scheduled_time": "2026-06-17T18:00:00Z",
+      "duration_minutes": 90,
+      "notes": "2-day meeting Jun 16-17. Includes SEP."
+    },
+    {
+      "institution": "FED",
+      "event_type": "monetary_policy",
+      "event_name": "FOMC Rate Decision",
+      "scheduled_time": "2026-07-29T18:00:00Z",
+      "duration_minutes": 90,
+      "notes": "2-day meeting Jul 28-29."
+    },
+    {
+      "institution": "FED",
+      "event_type": "monetary_policy",
+      "event_name": "FOMC Rate Decision + SEP",
+      "scheduled_time": "2026-09-16T18:00:00Z",
+      "duration_minutes": 90,
+      "notes": "2-day meeting Sep 15-16. Includes SEP."
+    },
+    {
+      "institution": "FED",
+      "event_type": "monetary_policy",
+      "event_name": "FOMC Rate Decision",
+      "scheduled_time": "2026-10-28T18:00:00Z",
+      "duration_minutes": 90,
+      "notes": "2-day meeting Oct 27-28."
+    },
+    {
+      "institution": "FED",
+      "event_type": "monetary_policy",
+      "event_name": "FOMC Rate Decision + SEP",
+      "scheduled_time": "2026-12-16T19:00:00Z",
+      "duration_minutes": 90,
+      "notes": "2-day meeting Dec 15-16. Includes SEP."
+    },
+    {
+      "institution": "ECB",
+      "event_type": "monetary_policy",
+      "event_name": "ECB Rate Decision",
+      "scheduled_time": "2026-02-05T13:15:00Z",
+      "duration_minutes": 90,
+      "notes": "Decision 14:15 CET. Press conf 14:45 CET."
+    },
+    {
+      "institution": "ECB",
+      "event_type": "monetary_policy",
+      "event_name": "ECB Rate Decision",
+      "scheduled_time": "2026-03-19T13:15:00Z",
+      "duration_minutes": 90,
+      "notes": "Includes staff projections."
+    },
+    {
+      "institution": "ECB",
+      "event_type": "monetary_policy",
+      "event_name": "ECB Rate Decision",
+      "scheduled_time": "2026-04-30T12:15:00Z",
+      "duration_minutes": 90,
+      "notes": "CEST: 14:15 local = 12:15 UTC."
+    },
+    {
+      "institution": "ECB",
+      "event_type": "monetary_policy",
+      "event_name": "ECB Rate Decision",
+      "scheduled_time": "2026-06-11T12:15:00Z",
+      "duration_minutes": 90,
+      "notes": "Includes staff projections."
+    },
+    {
+      "institution": "ECB",
+      "event_type": "monetary_policy",
+      "event_name": "ECB Rate Decision",
+      "scheduled_time": "2026-07-23T12:15:00Z",
+      "duration_minutes": 90,
+      "notes": ""
+    },
+    {
+      "institution": "ECB",
+      "event_type": "monetary_policy",
+      "event_name": "ECB Rate Decision",
+      "scheduled_time": "2026-09-10T12:15:00Z",
+      "duration_minutes": 90,
+      "notes": "Includes projections. Hosted by Bundesbank."
+    },
+    {
+      "institution": "ECB",
+      "event_type": "monetary_policy",
+      "event_name": "ECB Rate Decision",
+      "scheduled_time": "2026-10-29T13:15:00Z",
+      "duration_minutes": 90,
+      "notes": "CET: 14:15 local = 13:15 UTC."
+    },
+    {
+      "institution": "ECB",
+      "event_type": "monetary_policy",
+      "event_name": "ECB Rate Decision",
+      "scheduled_time": "2026-12-17T13:15:00Z",
+      "duration_minutes": 90,
+      "notes": "Includes staff projections."
+    },
+    {
+      "institution": "PBOC",
+      "event_type": "monetary_policy",
+      "event_name": "PBOC LPR Fixing",
+      "scheduled_time": "2026-01-20T01:30:00Z",
+      "duration_minutes": 15,
+      "notes": "Monthly LPR at 09:30 Beijing time."
+    },
+    {
+      "institution": "PBOC",
+      "event_type": "monetary_policy",
+      "event_name": "PBOC LPR Fixing",
+      "scheduled_time": "2026-02-20T01:30:00Z",
+      "duration_minutes": 15,
+      "notes": "Monthly LPR at 09:30 Beijing time."
+    },
+    {
+      "institution": "PBOC",
+      "event_type": "monetary_policy",
+      "event_name": "PBOC LPR Fixing",
+      "scheduled_time": "2026-03-20T01:30:00Z",
+      "duration_minutes": 15,
+      "notes": "Monthly LPR at 09:30 Beijing time."
+    },
+    {
+      "institution": "PBOC",
+      "event_type": "monetary_policy",
+      "event_name": "PBOC LPR Fixing",
+      "scheduled_time": "2026-04-20T01:30:00Z",
+      "duration_minutes": 15,
+      "notes": "Monthly LPR at 09:30 Beijing time."
+    },
+    {
+      "institution": "PBOC",
+      "event_type": "monetary_policy",
+      "event_name": "PBOC LPR Fixing",
+      "scheduled_time": "2026-05-20T01:30:00Z",
+      "duration_minutes": 15,
+      "notes": "Monthly LPR at 09:30 Beijing time."
+    },
+    {
+      "institution": "PBOC",
+      "event_type": "monetary_policy",
+      "event_name": "PBOC LPR Fixing",
+      "scheduled_time": "2026-06-20T01:30:00Z",
+      "duration_minutes": 15,
+      "notes": "Monthly LPR at 09:30 Beijing time."
+    },
+    {
+      "institution": "PBOC",
+      "event_type": "monetary_policy",
+      "event_name": "PBOC LPR Fixing",
+      "scheduled_time": "2026-07-20T01:30:00Z",
+      "duration_minutes": 15,
+      "notes": "Monthly LPR at 09:30 Beijing time."
+    },
+    {
+      "institution": "PBOC",
+      "event_type": "monetary_policy",
+      "event_name": "PBOC LPR Fixing",
+      "scheduled_time": "2026-08-20T01:30:00Z",
+      "duration_minutes": 15,
+      "notes": "Monthly LPR at 09:30 Beijing time."
+    },
+    {
+      "institution": "PBOC",
+      "event_type": "monetary_policy",
+      "event_name": "PBOC LPR Fixing",
+      "scheduled_time": "2026-09-20T01:30:00Z",
+      "duration_minutes": 15,
+      "notes": "Monthly LPR at 09:30 Beijing time."
+    },
+    {
+      "institution": "PBOC",
+      "event_type": "monetary_policy",
+      "event_name": "PBOC LPR Fixing",
+      "scheduled_time": "2026-10-20T01:30:00Z",
+      "duration_minutes": 15,
+      "notes": "Monthly LPR at 09:30 Beijing time."
+    },
+    {
+      "institution": "PBOC",
+      "event_type": "monetary_policy",
+      "event_name": "PBOC LPR Fixing",
+      "scheduled_time": "2026-11-20T01:30:00Z",
+      "duration_minutes": 15,
+      "notes": "Monthly LPR at 09:30 Beijing time."
+    },
+    {
+      "institution": "PBOC",
+      "event_type": "monetary_policy",
+      "event_name": "PBOC LPR Fixing",
+      "scheduled_time": "2026-12-20T01:30:00Z",
+      "duration_minutes": 15,
+      "notes": "Monthly LPR at 09:30 Beijing time."
+    },
+    {
+      "institution": "PBOC",
+      "event_type": "monetary_policy",
+      "event_name": "PBOC MPC Q1 Meeting",
+      "scheduled_time": "2026-03-27T04:00:00Z",
+      "duration_minutes": 120,
+      "notes": "Q1 2026 MPC. Date approximate based on prior year patterns."
+    },
+    {
+      "institution": "PBOC",
+      "event_type": "monetary_policy",
+      "event_name": "PBOC MPC Q2 Meeting",
+      "scheduled_time": "2026-06-26T04:00:00Z",
+      "duration_minutes": 120,
+      "notes": "Q2 2026 MPC. Date approximate based on prior year patterns."
+    },
+    {
+      "institution": "PBOC",
+      "event_type": "monetary_policy",
+      "event_name": "PBOC MPC Q3 Meeting",
+      "scheduled_time": "2026-09-25T04:00:00Z",
+      "duration_minutes": 120,
+      "notes": "Q3 2026 MPC. Date approximate based on prior year patterns."
+    },
+    {
+      "institution": "PBOC",
+      "event_type": "monetary_policy",
+      "event_name": "PBOC MPC Q4 Meeting",
+      "scheduled_time": "2026-12-25T04:00:00Z",
+      "duration_minutes": 120,
+      "notes": "Q4 2026 MPC. Date approximate based on prior year patterns."
+    }
+  ]
+}
